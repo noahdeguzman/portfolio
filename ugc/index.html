@@ -22,7 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Gochi+Hand&display=swap" rel="stylesheet">
   <link rel="preload" href="../fonts/AlteHaasGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face { font-family: "Alte Haas Grotesk"; src: url("../fonts/AlteHaasGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -30,6 +30,7 @@
 
     :root {
       --font: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --hand: "Gochi Hand", "Comic Sans MS", cursive;
       --body: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --paper: #EFECE6;
       --ink: #111111;
@@ -75,6 +76,12 @@
 
     /* ── Sections ──────────────────────── */
     section { padding: clamp(72px, 10vw, 160px) var(--pad) 0; }
+    .hand { font-family: var(--hand); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; }
+    .hero-hi { display: block; margin-bottom: 14px; font-size: clamp(20px, 1.9vw, 28px); transform: rotate(-2deg); transform-origin: left; opacity: 0; animation: fade .8s .3s var(--ease) forwards; }
+    .note { display: inline-block; font-size: clamp(17px, 1.4vw, 21px); transform: rotate(-2deg); color: var(--ink); }
+    .eyebrow .hand { font-size: 18px; color: var(--ink); }
+    .contact .note { color: var(--paper); margin-top: 18px; }
+    .contact .eyebrow .hand { color: var(--paper); }
     .eyebrow { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); color: var(--muted); }
 
     .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
@@ -91,9 +98,10 @@
     .row { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
     .row .meta { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 4vw, 64px); row-gap: 10px; align-items: end; }
     .row .meta .num, .row .meta h3 { grid-column: 1; }
-    .row .meta .desc, .row .meta .tags { grid-column: 2; }
+    .row .meta .desc, .row .meta .tags, .row .meta .note { grid-column: 2; }
     .row .meta .desc { grid-row: 1 / span 2; align-self: end; }
     .row .meta .tags { grid-row: 3; }
+    .row .meta .note { grid-row: 4; justify-self: start; margin-top: 6px; }
     .row .num { color: var(--muted); }
     .row h3 { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
     .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
@@ -136,7 +144,7 @@
     @media (max-width: 860px) {
       .about-grid { grid-template-columns: 1fr; }
       .row .meta { grid-template-columns: 1fr; }
-      .row .meta .num, .row .meta h3, .row .meta .desc, .row .meta .tags { grid-column: 1; grid-row: auto; }
+      .row .meta .num, .row .meta h3, .row .meta .desc, .row .meta .tags, .row .meta .note { grid-column: 1; grid-row: auto; }
       .pair { grid-template-columns: 1fr 1fr; }
       .hero-copy { flex-direction: column; align-items: flex-start; }
       .hero-side { align-items: flex-start; text-align: left; }
@@ -146,7 +154,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-h .ln span, .hero-side, .more, .more .arr { animation: none; opacity: 1; }
+      .hero-h .ln span, .hero-side, .more, .more .arr, .hero-hi { animation: none; opacity: 1; }
       .hero-h .ln span { transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
@@ -167,7 +175,10 @@
     <section class="hero" aria-label="Intro" style="padding:0">
       <video id="hero-video" src="../images/ugc/hero.mp4" poster="../images/ugc/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Montage of Noah's everyday life: climbing, volleyball, pickleball and a barbershop visit"></video>
       <div class="hero-copy">
+        <div>
+        <span class="hand hero-hi" aria-hidden="true">hey, I'm Noah</span>
         <h1 class="hero-h"><span class="ln"><span>Everyday life,</span></span><span class="ln"><span>made cinematic.</span></span></h1>
+        </div>
         <div class="hero-side small">
           <p>UGC creator &amp; videographer<br>Vancouver, BC</p>
         </div>
@@ -176,7 +187,7 @@
     </section>
 
     <section id="about">
-      <div class="eyebrow small"><span>About</span><span>01</span></div>
+      <div class="eyebrow small"><span class="hand">About</span><span>01</span></div>
       <div class="about-grid">
         <p class="statement reveal">I film real moments the way they feel, <span class="soft">so your brand lands like something people actually want to watch.</span></p>
         <div class="bio reveal">
@@ -193,7 +204,7 @@
     </section>
 
     <section id="work">
-      <div class="eyebrow small"><span>Selected work</span><span>02</span></div>
+      <div class="eyebrow small"><span class="hand">Selected work</span><span>02</span></div>
       <div class="work-list">
 
         <article class="row reveal">
@@ -227,6 +238,7 @@
             <h3>Minecraft IRL: Swiss Alps</h3>
             <p class="desc">A travel film styled with game UI, my most-watched video to date.</p>
             <div class="tags"><span>YouTube</span><span>Travel</span><span>159K views</span></div>
+            <span class="hand note">my most-watched video ↓</span>
           </div>
           <figure style="margin:0">
             <div class="media v16">
@@ -270,7 +282,7 @@
     </section>
 
     <section id="contact" class="contact">
-      <div class="eyebrow small"><span>Let's work together</span><span>03</span></div>
+      <div class="eyebrow small"><span class="hand">Let's work together</span><span>03</span></div>
       <a class="big-mail" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">Say hello →</a>
       <div class="contact-row small">
         <a class="btn dark" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">noahdeguzman21@gmail.com</a>
@@ -278,6 +290,7 @@
         <a class="btn" href="https://www.linkedin.com/in/noah-de-guzman/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="../">UX portfolio ↗</a>
       </div>
+      <span class="hand note">I reply fast, promise!</span>
     </section>
   </main>
 
