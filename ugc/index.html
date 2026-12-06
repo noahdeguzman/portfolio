@@ -20,6 +20,9 @@
   <meta name="twitter:description" content="Everyday moments, shot and edited like a film. UGC creator and videographer in Vancouver, BC." />
   <meta name="twitter:image" content="https://www.noahdeguzman.com/images/og-ugc.jpg?v=2" />
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="preload" href="../fonts/AlteHaasGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face { font-family: "Alte Haas Grotesk"; src: url("../fonts/AlteHaasGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -27,6 +30,7 @@
 
     :root {
       --font: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --body: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --paper: #EFECE6;
       --ink: #111111;
       --muted: #6B6862;
@@ -36,14 +40,14 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--paper); }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); letter-spacing: -0.015em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; }
     .small { font-size: 13px; letter-spacing: -0.01em; text-transform: uppercase; }
 
     /* ── Nav ───────────────────────────── */
     .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 20px var(--pad); color: #fff; transition: background .35s var(--ease), color .35s var(--ease), padding .35s var(--ease); }
     .nav.solid { background: rgba(239,236,230,0.92); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: 14px; padding-bottom: 14px; }
-    .nav-name { font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.045em; text-decoration: none; line-height: 1; }
+    .nav-name { font-family: var(--font); font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.045em; text-decoration: none; line-height: 1; }
     .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
     .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
     .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
@@ -54,7 +58,7 @@
     .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); pointer-events: none; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(0,0,0,.18), rgba(0,0,0,.38)); pointer-events: none; }
     .hero-copy { position: absolute; left: var(--pad); right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .hero-h { margin: 0; font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.065em; }
+    .hero-h { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.065em; }
     .hero-h .ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; white-space: nowrap; }
     .hero-h .ln span { display: inline-block; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
     .hero-h .ln:nth-child(2) span { animation-delay: .12s; }
@@ -71,12 +75,12 @@
     .eyebrow { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); color: var(--muted); }
 
     .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
-    .statement { margin: 0; font-weight: 700; font-size: clamp(32px, 4.6vw, 76px); line-height: .98; letter-spacing: -0.06em; }
+    .statement { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(32px, 4.6vw, 76px); line-height: .98; letter-spacing: -0.06em; }
     .statement .soft { color: var(--muted); }
     .bio p { margin: 0 0 16px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(48px, 6vw, 88px); }
     .stat { border-top: 1px solid var(--ink); padding-top: 14px; }
-    .stat b { display: block; font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.065em; }
+    .stat b { display: block; font-family: var(--font); font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.065em; }
     .stat span { display: block; margin-top: 10px; color: var(--muted); }
 
     /* Work */
@@ -84,7 +88,7 @@
     .row { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: start; }
     .row .meta { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 10px; }
     .row .num { color: var(--muted); }
-    .row h3 { margin: 0; font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
+    .row h3 { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
     .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; text-transform: uppercase; }
@@ -101,7 +105,7 @@
 
     /* Contact */
     .contact { padding-bottom: clamp(48px, 6vw, 88px); }
-    .big-mail { display: block; font-weight: 700; font-size: clamp(44px, 10vw, 180px); line-height: .88; letter-spacing: -0.07em; text-decoration: none; }
+    .big-mail { display: block; font-family: var(--font); font-weight: 700; font-size: clamp(44px, 10vw, 180px); line-height: .88; letter-spacing: -0.07em; text-decoration: none; }
     .big-mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
     .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vw, 48px); }
     .btn { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; transition: background .2s, color .2s; }
