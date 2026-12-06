@@ -87,9 +87,8 @@
     .hero-h .ln span { display: inline-block; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
     .hero-h .ln:nth-child(2) span { animation-delay: .12s; }
     @keyframes up { to { transform: none; } }
-    .hero-stat { margin: clamp(14px, 1.6vw, 22px) 0 0; display: flex; align-items: baseline; gap: 10px; opacity: 0; animation: fade .8s .6s var(--ease) forwards; }
-    .hero-stat b { font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-    .hero-stat span { font-size: clamp(14px, 1.1vw, 17px); opacity: .9; }
+    .hero-stat { margin: clamp(14px, 1.6vw, 22px) 0 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; opacity: 0; animation: fade .8s .6s var(--ease) forwards; }
+    .hero-stat span { font-variant-numeric: tabular-nums; }
     .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; opacity: 0; animation: fade .8s .5s var(--ease) forwards; }
     @keyframes fade { to { opacity: 1; } }
     .more { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 24px; position: absolute; left: 50%; bottom: clamp(20px, 3.5vw, 40px); z-index: 2; transform: translateX(-50%); text-decoration: none; opacity: 0; animation: fade .8s .8s var(--ease) forwards; }
@@ -237,7 +236,7 @@
         <div>
         <span class="hand hero-hi scribble" aria-hidden="true">hey, I'm Noah</span><br>
         <h1 class="hero-h"><span class="ln"><span>Real content,</span></span><span class="ln"><span>built for brands.</span></span></h1>
-        <p class="hero-stat"><b data-count="220" data-suffix="K+">220K+</b> <span>total views</span></p>
+        <p class="hero-stat">Gaining over <span data-count="220" data-suffix="K+">220K+</span> total views</p>
         </div>
         <div class="hero-side small">
           <div class="socials">
