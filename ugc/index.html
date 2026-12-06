@@ -78,8 +78,8 @@
     section { padding: clamp(72px, 10vw, 160px) var(--pad) 0; }
     .hand { font-family: var(--hand); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; }
     .hero-hi { display: block; margin-bottom: 14px; font-size: clamp(20px, 1.9vw, 28px); transform: rotate(-2deg); transform-origin: left; opacity: 0; animation: fade .8s .3s var(--ease) forwards; }
-    .note { display: inline-block; font-size: clamp(17px, 1.4vw, 21px); transform: rotate(-2deg); color: var(--ink); }
-    .eyebrow .hand { font-size: 18px; color: var(--ink); }
+    .note { display: inline-block; font-size: clamp(17px, 1.4vw, 21px); transform: rotate(-2deg); color: var(--muted); }
+    .eyebrow .hand { font-size: 18px; color: var(--muted); }
     .contact .note { color: var(--paper); margin-top: 18px; }
     .contact .eyebrow .hand { color: var(--paper); }
     .eyebrow { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -92,20 +92,16 @@
     .stat { border-top: 1px solid var(--ink); padding-top: 14px; }
     .stat b { display: block; font-family: var(--font); font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.065em; }
     .stat span { display: block; margin-top: 10px; color: var(--muted); }
-    .stat .stat-l { font-size: 18px; color: var(--ink); }
+    .stat .stat-l { font-size: 18px; color: var(--muted); }
 
     /* Work */
     .work-list { display: grid; gap: clamp(56px, 7vw, 112px); }
     .row { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
-    .row .meta { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 4vw, 64px); row-gap: 10px; align-items: end; }
-    .row .meta .num, .row .meta h3 { grid-column: 1; }
-    .row .meta .desc, .row .meta .tags, .row .meta .note { grid-column: 2; }
-    .row .meta .desc { grid-row: 1 / span 2; align-self: end; }
-    .row .meta .tags { grid-row: 3; }
-    .row .meta .note { grid-row: 4; justify-self: start; margin-top: 6px; }
+    .row .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .row .meta .note { margin-top: 4px; }
     .row .num { color: var(--muted); }
     .row h3 { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
-    .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
+    .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 52ch; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; text-transform: uppercase; }
     .pair { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -144,8 +140,6 @@
 
     @media (max-width: 860px) {
       .about-grid { grid-template-columns: 1fr; }
-      .row .meta { grid-template-columns: 1fr; }
-      .row .meta .num, .row .meta h3, .row .meta .desc, .row .meta .tags, .row .meta .note { grid-column: 1; grid-row: auto; }
       .pair { grid-template-columns: 1fr 1fr; }
       .hero-copy { flex-direction: column; align-items: flex-start; }
       .hero-side { align-items: flex-start; text-align: left; }
@@ -213,7 +207,6 @@
             <span class="num small">01 / Short-form</span>
             <h3>Vertical stories built to stop the scroll</h3>
             <p class="desc">Talking-head and brand-featured pieces, shot and edited for Instagram, TikTok and YouTube Shorts.</p>
-            <div class="tags"><span>Reels</span><span>TikTok</span><span>Shorts</span></div>
           </div>
           <div class="pair">
             <figure style="margin:0">
@@ -237,8 +230,7 @@
           <div class="meta">
             <span class="num small">02 / Long-form</span>
             <h3>Minecraft IRL: Swiss Alps</h3>
-            <p class="desc">A travel film styled with game UI, my most-watched video to date.</p>
-            <div class="tags"><span>YouTube</span><span>Travel</span><span>159K views</span></div>
+            <p class="desc">A travel film through the Swiss Alps, styled with game UI.</p>
             <span class="hand note">my most-watched video ↓</span>
           </div>
           <figure style="margin:0">
@@ -254,7 +246,6 @@
             <span class="num small">03 / Brand</span>
             <h3>Day in the Life at SAP</h3>
             <p class="desc">A day-in-the-life film from my UX internship, made for SAP's social channels.</p>
-            <div class="tags"><span>Brand film</span><span>Day in the life</span><span>49K views</span></div>
           </div>
           <figure style="margin:0">
             <div class="media v16">
@@ -269,7 +260,6 @@
             <span class="num small">04 / Travel</span>
             <h3>Spending 48 Hours in Amsterdam</h3>
             <p class="desc">A cinematic vlog from my Contiki European Discovery trip.</p>
-            <div class="tags"><span>Vlog</span><span>Travel</span><span>2K views</span></div>
           </div>
           <figure style="margin:0">
             <div class="media v16">
