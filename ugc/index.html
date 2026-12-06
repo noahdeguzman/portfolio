@@ -85,8 +85,8 @@
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
     .hero-side p { margin: 0; line-height: 1.15; font-family: var(--font); font-weight: 700; font-size: clamp(20px, 1.9vw, 30px); letter-spacing: -0.03em; }
     .socials { display: flex; gap: 10px; }
-    .socials a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #fff; background: #fff; color: var(--red); transition: background .2s, color .2s, border-color .2s, transform .2s; }
-    .socials a:hover { background: var(--red); color: #fff; border-color: var(--red); transform: translateY(-2px); }
+    .socials a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.2); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s, transform .2s; }
+    .socials a:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
     .socials a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
     .pill:hover { background: #fff; color: var(--ink); }
@@ -120,13 +120,27 @@
 
     /* Work */
     .work-list { display: grid; gap: clamp(56px, 7vw, 112px); }
-    .row { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
+    .row { min-width: 0; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
     .row .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .row .meta .note { margin-top: 4px; }
     .row h3 { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
     .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 52ch; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .pair { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    /* Carousels */
+    .row-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .car-nav { display: flex; gap: 8px; flex-shrink: 0; }
+    .car-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 18px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+    .car-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+    .car-btn:disabled { opacity: .25; cursor: default; }
+    .car-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .row.static .car-nav { display: none; }
+    .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding-inline: var(--pad); }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 auto; margin: 0; scroll-snap-align: start; }
+    .slide.s9 { width: clamp(200px, calc((100vw - 2 * var(--pad) - 36px) / 4), 420px); }
+    .slide.s16 { width: min(86vw, 1180px); }
+    .track > .slide.s16:only-child { width: 100%; }
     .media { position: relative; overflow: hidden; background: #E3EAF1; border-radius: 4px; }
     .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
     .v9 { aspect-ratio: 9 / 16; }
@@ -165,7 +179,9 @@
 
     @media (max-width: 860px) {
       .about-grid { grid-template-columns: 1fr; }
-      .pair { grid-template-columns: 1fr 1fr; }
+      .slide.s9 { width: 62vw; }
+      .slide.s16 { width: 88vw; }
+      .row-head { align-items: flex-start; flex-direction: column; gap: 14px; }
       .hero-copy { flex-direction: column; align-items: flex-start; }
       .hero-side { align-items: flex-start; text-align: left; }
       .nav-links a:not(.cta) { display: none; }
@@ -232,20 +248,26 @@
       <div class="work-list">
 
         <article class="row reveal">
-          <div class="meta">
-            <span class="num hand">01 / Short-form</span>
-            <h3>Vertical stories built to stop the scroll</h3>
-            <p class="desc">Talking-head and brand-featured pieces, shot and edited for Instagram, TikTok and YouTube Shorts.</p>
+          <div class="row-head">
+            <div class="meta">
+              <span class="num hand">01 / Short-form</span>
+              <h3>Vertical stories built to stop the scroll</h3>
+              <p class="desc">Talking-head and brand-featured pieces, shot and edited for Instagram, TikTok and YouTube Shorts.</p>
+            </div>
+            <div class="car-nav">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="Previous video">←</button>
+              <button type="button" class="car-btn" data-dir="1" aria-label="Next video">→</button>
+            </div>
           </div>
-          <div class="pair">
-            <figure style="margin:0">
+          <div class="track">
+            <figure class="slide s9">
               <div class="media v9">
                 <video data-src="../images/film/lifeatsap.mp4" poster="../images/film/lifeatsap.webp" muted loop playsinline preload="none" aria-label="You're Not Behind, You're Exactly Where You Need to Be"></video>
                 <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
               </div>
               <figcaption class="cap"><b>You're Not Behind, You're Exactly Where You Need to Be</b><span>13K</span></figcaption>
             </figure>
-            <figure style="margin:0">
+            <figure class="slide s9">
               <div class="media v9">
                 <video data-src="../images/film/intro.mp4" poster="../images/film/intro.webp" muted loop playsinline preload="none" aria-label="Introducing Me and Navigating Uncertainty"></video>
                 <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
@@ -256,45 +278,79 @@
         </article>
 
         <article class="row reveal">
-          <div class="meta">
-            <span class="num hand">02 / Long-form</span>
-            <h3>Minecraft IRL: Swiss Alps</h3>
-            <p class="desc">A travel film through the Swiss Alps, styled with game UI. My most-watched video to date.</p>
-          </div>
-          <figure style="margin:0">
-            <div class="media v16">
-              <video data-src="../images/film/minecraft-alps.mp4" poster="../images/film/minecraft-alps.webp" muted loop playsinline preload="none" aria-label="Minecraft IRL: Swiss Alps"></video>
-              <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="row-head">
+            <div class="meta">
+              <span class="num hand">02 / Long-form</span>
+              <h3>Long-form films</h3>
+              <p class="desc">YouTube films with custom edits and game-inspired graphics, including my most-watched video to date.</p>
             </div>
-          </figure>
+            <div class="car-nav">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="Previous video">←</button>
+              <button type="button" class="car-btn" data-dir="1" aria-label="Next video">→</button>
+            </div>
+          </div>
+          <div class="track">
+            <figure class="slide s16">
+              <div class="media v16">
+                <video data-src="../images/film/minecraft-alps.mp4" poster="../images/film/minecraft-alps.webp" muted loop playsinline preload="none" aria-label="Minecraft IRL: Swiss Alps"></video>
+                <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+              </div>
+              <figcaption class="cap"><b>Minecraft IRL: Swiss Alps</b><span>159K</span></figcaption>
+            </figure>
+          </div>
         </article>
 
         <article class="row reveal">
-          <div class="meta">
-            <span class="num hand">03 / Brand</span>
-            <h3>Day in the Life at SAP</h3>
-            <p class="desc">A day-in-the-life film from my UX internship, made for SAP's social channels.</p>
-          </div>
-          <figure style="margin:0">
-            <div class="media v16">
-              <video data-src="../images/film/day-in-the-life-sap.mp4" poster="../images/film/day-in-the-life-sap.webp" muted loop playsinline preload="none" aria-label="Day in the Life at SAP"></video>
-              <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="row-head">
+            <div class="meta">
+              <span class="num hand">03 / Brand</span>
+              <h3>Brand content</h3>
+              <p class="desc">Content made for brands' own social channels.</p>
             </div>
-          </figure>
+            <div class="car-nav">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="Previous video">←</button>
+              <button type="button" class="car-btn" data-dir="1" aria-label="Next video">→</button>
+            </div>
+          </div>
+          <div class="track">
+            <figure class="slide s16">
+              <div class="media v16">
+                <video data-src="../images/film/day-in-the-life-sap.mp4" poster="../images/film/day-in-the-life-sap.webp" muted loop playsinline preload="none" aria-label="Day in the Life at SAP"></video>
+                <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+              </div>
+              <figcaption class="cap"><b>Day in the Life at SAP</b><span>49K</span></figcaption>
+            </figure>
+          </div>
         </article>
 
         <article class="row reveal">
-          <div class="meta">
-            <span class="num hand">04 / Travel</span>
-            <h3>Spending 48 Hours in Amsterdam</h3>
-            <p class="desc">A cinematic vlog from my Contiki European Discovery trip.</p>
-          </div>
-          <figure style="margin:0">
-            <div class="media v16">
-              <video data-src="../images/film/amsterdam.mp4" poster="../images/film/amsterdam.webp" muted loop playsinline preload="none" aria-label="Spending 48 Hours in Amsterdam"></video>
-              <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="row-head">
+            <div class="meta">
+              <span class="num hand">04 / Travel</span>
+              <h3>Travel films</h3>
+              <p class="desc">Cinematic vlogs and storytimes from the road.</p>
             </div>
-          </figure>
+            <div class="car-nav">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="Previous video">←</button>
+              <button type="button" class="car-btn" data-dir="1" aria-label="Next video">→</button>
+            </div>
+          </div>
+          <div class="track">
+            <figure class="slide s16">
+              <div class="media v16">
+                <video data-src="../images/film/amsterdam.mp4" poster="../images/film/amsterdam.webp" muted loop playsinline preload="none" aria-label="Spending 48 Hours in Amsterdam"></video>
+                <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+              </div>
+              <figcaption class="cap"><b>Spending 48 Hours in Amsterdam</b><span>2K</span></figcaption>
+            </figure>
+            <figure class="slide s16">
+              <div class="media v16">
+                <video data-src="../images/film/dhruv-storytime.mp4" poster="../images/film/dhruv-storytime.webp" muted loop playsinline preload="none" aria-label="Dhruv's Storytime"></video>
+                <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+              </div>
+              <figcaption class="cap"><b>Dhruv's Storytime</b></figcaption>
+            </figure>
+          </div>
         </article>
 
       </div>
@@ -356,6 +412,28 @@
     }, { threshold: 0.6 });
     document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
 
+
+    // Carousels: arrow buttons, disabled at the ends, hidden when everything fits
+    document.querySelectorAll('.row').forEach(function (row) {
+      var track = row.querySelector('.track'), btns = row.querySelectorAll('.car-btn');
+      if (!track) return;
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        row.classList.toggle('static', max < 4);
+        btns[0].disabled = track.scrollLeft < 4;
+        btns[1].disabled = track.scrollLeft > max - 4;
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var slide = track.querySelector('.slide');
+          var step = slide ? slide.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
+          track.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
+        });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    });
     // Reveal on scroll
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
