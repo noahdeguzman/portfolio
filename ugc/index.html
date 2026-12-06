@@ -49,6 +49,7 @@
     .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 20px var(--pad); color: #fff; transition: background .35s var(--ease), color .35s var(--ease), padding .35s var(--ease); }
     .nav.solid { background: rgba(239,236,230,0.92); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: 14px; padding-bottom: 14px; }
     .nav-name { font-family: var(--font); font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.045em; text-decoration: none; line-height: 1; }
+    .nav-smile { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(22px, 1.8vw, 28px); line-height: 1; pointer-events: none; }
     .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
     .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
     .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
@@ -159,6 +160,7 @@
 
   <header class="nav" id="nav">
     <a class="nav-name" href="#top">Noah De Guzman</a>
+    <span class="hand nav-smile" aria-hidden="true">:)</span>
     <nav class="nav-links small" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#about">About</a>
