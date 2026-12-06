@@ -57,7 +57,7 @@
     .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); pointer-events: none; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(0,0,0,.18), rgba(0,0,0,.38)); pointer-events: none; }
-    .hero-copy { position: absolute; left: var(--pad); right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .hero-copy { position: absolute; left: clamp(28px, 6vw, 112px); right: clamp(28px, 6vw, 112px); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .hero-h { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.065em; }
     .hero-h .ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; white-space: nowrap; }
     .hero-h .ln span { display: inline-block; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
@@ -65,6 +65,9 @@
     @keyframes up { to { transform: none; } }
     .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; opacity: 0; animation: fade .8s .5s var(--ease) forwards; }
     @keyframes fade { to { opacity: 1; } }
+    .more { position: absolute; left: 50%; bottom: clamp(20px, 3.5vw, 40px); z-index: 2; transform: translateX(-50%); text-decoration: none; opacity: 0; animation: fade .8s .8s var(--ease) forwards; }
+    .more .arr { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
     .hero-side p { margin: 0; line-height: 1.35; font-weight: 700; }
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
     .pill:hover { background: #fff; color: var(--ink); }
@@ -137,7 +140,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-h .ln span, .hero-side { animation: none; transform: none; opacity: 1; }
+      .hero-h .ln span, .hero-side, .more, .more .arr { animation: none; opacity: 1; }
+      .hero-h .ln span { transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -162,6 +166,7 @@
           <p>UGC creator &amp; videographer<br>Vancouver, BC</p>
         </div>
       </div>
+      <a class="pill more small" href="#about">View more <span class="arr" aria-hidden="true">↓</span></a>
     </section>
 
     <section id="about">
