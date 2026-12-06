@@ -70,7 +70,7 @@
     .more { position: absolute; left: 50%; bottom: clamp(20px, 3.5vw, 40px); z-index: 2; transform: translateX(-50%); text-decoration: none; opacity: 0; animation: fade .8s .8s var(--ease) forwards; }
     .more .arr { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-    .hero-side p { margin: 0; line-height: 1.25; font-size: clamp(18px, 1.6vw, 24px); }
+    .hero-side p { margin: 0; line-height: 1.2; font-family: var(--font); font-weight: 700; font-size: clamp(16px, 1.3vw, 20px); letter-spacing: -0.03em; }
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
     .pill:hover { background: #fff; color: var(--ink); }
     .pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -175,7 +175,7 @@
         <h1 class="hero-h"><span class="ln"><span>Everyday life,</span></span><span class="ln"><span>made cinematic.</span></span></h1>
         </div>
         <div class="hero-side small">
-          <p class="hand">UGC creator &amp; videographer<br>Vancouver, BC</p>
+          <p>UGC creator &amp; videographer<br>Vancouver, BC</p>
         </div>
       </div>
       <a class="pill more small" href="#about">View more <span class="arr" aria-hidden="true">↓</span></a>
