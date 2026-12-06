@@ -63,7 +63,7 @@
     .nav-smile { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(22px, 1.8vw, 28px); line-height: 1; pointer-events: none; }
     .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
     .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
-    .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 9px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 
     /* ── Hero ──────────────────────────── */
     .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #000; color: #fff; }
@@ -96,8 +96,9 @@
     .hero-hi { display: block; margin-bottom: 14px; font-size: clamp(20px, 1.9vw, 28px); transform: rotate(-2deg); transform-origin: left; opacity: 0; animation: fade .8s .3s var(--ease) forwards; }
     .note { display: inline-block; font-size: clamp(17px, 1.4vw, 21px); transform: rotate(-2deg); color: var(--muted); }
     .eyebrow .hand, .row .num { font-size: 18px; color: var(--muted); }
+    .eyebrow .hand { color: var(--red); }
     .contact .note { color: #fff; margin-top: 18px; }
-    .contact .eyebrow .hand { color: #fff; }
+    .contact .eyebrow .hand { color: var(--red); }
     .eyebrow { display: flex; gap: 16px; margin-bottom: clamp(20px, 3vw, 40px); color: var(--muted); }
 
     .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
