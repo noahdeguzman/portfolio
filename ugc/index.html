@@ -54,8 +54,8 @@
     .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); pointer-events: none; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(0,0,0,.18), rgba(0,0,0,.38)); pointer-events: none; }
     .hero-copy { position: absolute; left: var(--pad); right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .hero-h { margin: 0; max-width: 11ch; font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.045em; }
-    .hero-h .ln { display: block; overflow: hidden; }
+    .hero-h { margin: 0; font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.045em; }
+    .hero-h .ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; white-space: nowrap; }
     .hero-h .ln span { display: inline-block; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
     .hero-h .ln:nth-child(2) span { animation-delay: .12s; }
     @keyframes up { to { transform: none; } }
