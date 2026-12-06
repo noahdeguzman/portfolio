@@ -125,6 +125,12 @@
     .hero-hi.scribble { display: inline-block; --u: #fff; }
     .eyebrow { display: flex; gap: 16px; margin-bottom: clamp(20px, 3vw, 40px); color: var(--muted); }
 
+    /* Brands strip */
+    .brands { background: var(--ink); color: #fff; padding: clamp(40px, 5vw, 72px) var(--pad); text-align: center; }
+    .brands-label { margin: 0 0 clamp(20px, 2.6vw, 32px); font-size: 18px; color: rgba(255,255,255,.7); }
+    .brand-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(40px, 8vw, 140px); }
+    .brand { font-family: var(--font); font-weight: 700; font-size: clamp(28px, 3.4vw, 48px); letter-spacing: -0.04em; line-height: 1; color: #fff; opacity: .9; }
+    .brand img { display: block; height: clamp(28px, 3.4vw, 48px); width: auto; }
     .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
     .statement { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(32px, 4.6vw, 76px); line-height: .98; letter-spacing: -0.06em; }
     .statement .soft { color: var(--blue); }
@@ -251,6 +257,16 @@
         </div>
       </div>
       <a class="pill more" href="#about" aria-label="Scroll down"><span class="arr" aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="brands" aria-label="Brands I've worked with">
+      <p class="brands-label hand">Brands I've worked with</p>
+      <ul class="brand-row">
+        <!-- Swap each wordmark for the brand's official white logo file when available -->
+        <li class="brand">SAP</li>
+        <li class="brand">Nokia</li>
+        <li class="brand">Contiki</li>
+      </ul>
     </section>
 
     <section id="about">
