@@ -1,347 +1,313 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#141414">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
   <title>Noah De Guzman | UGC Portfolio</title>
-  <meta name="description" content="UGC portfolio of Noah De Guzman, a creator and videographer in Vancouver, BC. Cinematic short-form and long-form video with 220K+ views." />
+  <meta name="description" content="UGC portfolio of Noah De Guzman, a creator and videographer in Vancouver, BC. Everyday moments, shot and edited like a film." />
   <link rel="canonical" href="https://www.noahdeguzman.com/ugc/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Noah De Guzman" />
   <meta property="og:title" content="Noah De Guzman | UGC Portfolio" />
-  <meta property="og:description" content="Cinematic, story-first UGC and short-form video. Creator and videographer in Vancouver, BC." />
+  <meta property="og:description" content="Everyday moments, shot and edited like a film. UGC creator and videographer in Vancouver, BC." />
   <meta property="og:url" content="https://www.noahdeguzman.com/ugc/" />
-  <meta property="og:image" content="https://www.noahdeguzman.com/images/og-ugc.jpg?v=1" />
+  <meta property="og:image" content="https://www.noahdeguzman.com/images/og-ugc.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Noah De Guzman, UGC portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Noah De Guzman | UGC Portfolio" />
-  <meta name="twitter:description" content="Cinematic, story-first UGC and short-form video. Creator and videographer in Vancouver, BC." />
-  <meta name="twitter:image" content="https://www.noahdeguzman.com/images/og-ugc.jpg?v=1" />
+  <meta name="twitter:description" content="Everyday moments, shot and edited like a film. UGC creator and videographer in Vancouver, BC." />
+  <meta name="twitter:image" content="https://www.noahdeguzman.com/images/og-ugc.jpg?v=2" />
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@500;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../fonts/AlteHaasGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face { font-family: "Alte Haas Grotesk"; src: url("../fonts/AlteHaasGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Alte Haas Grotesk"; src: url("../fonts/AlteHaasGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
     :root {
-      color-scheme: dark;
-      --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-text: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "Space Mono", "SF Mono", Consolas, monospace;
-      --bg: #141414;
-      --surface: #1f1f1f;
-      --border: rgba(255,255,255,0.12);
-      --text: #f5f5f5;
-      --muted: #a1a1a6;
-      --subtle: #6e6e73;
-      --green: #00E997;
-      --pad: clamp(16px, 2.5vw, 32px);
+      --font: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --paper: #EFECE6;
+      --ink: #111111;
+      --muted: #6B6862;
+      --line: rgba(17,17,17,0.14);
+      --pad: clamp(16px, 2.6vw, 40px);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; }
-    .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.03em; text-transform: uppercase; }
-    .sq { display: inline-block; width: 6px; height: 6px; background: var(--green); flex-shrink: 0; }
+    .small { font-size: 13px; letter-spacing: 0.01em; text-transform: uppercase; }
 
-    /* top bar */
-    .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 var(--pad); background: rgba(20,20,20,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .bar-logo img { height: 22px; display: block; }
-    .bar-links { display: flex; gap: 24px; }
-    .bar-links a { text-decoration: none; color: var(--muted); transition: color .2s; }
-    .bar-links a:hover { color: var(--text); }
-    .bar-links a.active { color: var(--green); }
+    /* ── Nav ───────────────────────────── */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 20px var(--pad); color: #fff; transition: background .35s var(--ease), color .35s var(--ease), padding .35s var(--ease); }
+    .nav.solid { background: rgba(239,236,230,0.92); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: 14px; padding-bottom: 14px; }
+    .nav-name { font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.02em; text-decoration: none; line-height: 1; }
+    .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+    .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
-    /* hero name */
-    .hero { padding: clamp(40px, 7vw, 96px) var(--pad) clamp(20px, 3vw, 36px); }
-    .hero-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); margin-bottom: clamp(16px, 2vw, 28px); }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(0,233,151,.6); animation: pulse 2s infinite; }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(0,233,151,0); } 100% { box-shadow: 0 0 0 0 rgba(0,233,151,0); } }
-    .name { margin: 0; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: 0.82; letter-spacing: -0.045em; white-space: nowrap; }
-    .name .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
-    .name .ch { display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; }
-    .name .gap { display: inline-block; width: 0.22em; }
-    .name .pix { display: inline-block; width: 0.16em; height: 0.16em; background: var(--green); margin-left: 0.06em; vertical-align: baseline; transform: scale(0); animation: pop .5s var(--ease) forwards; }
-    @keyframes rise { to { transform: translateY(0); } }
-    @keyframes pop { to { transform: scale(1); } }
-    .name .l2 { display: none; }
-    @media (max-width: 640px) { .name .l1-full { display: none; } .name .l2 { display: block; } }
+    /* ── Hero ──────────────────────────── */
+    .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #000; color: #fff; }
+    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.15) 55%, transparent); pointer-events: none; }
+    .hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4vw, 48px); z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .hero-h { margin: 0; max-width: 11ch; font-weight: 700; font-size: clamp(48px, 8.4vw, 148px); line-height: .9; letter-spacing: -0.045em; }
+    .hero-h .ln { display: block; overflow: hidden; }
+    .hero-h .ln span { display: inline-block; transform: translateY(105%); animation: up 1s var(--ease) forwards; }
+    .hero-h .ln:nth-child(2) span { animation-delay: .12s; }
+    @keyframes up { to { transform: none; } }
+    .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; opacity: 0; animation: fade .8s .5s var(--ease) forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    .hero-side p { margin: 0; line-height: 1.35; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+    .pill:hover { background: #fff; color: var(--ink); }
+    .pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-    /* reel */
-    .reel { width: 100%; display: block; aspect-ratio: 2560 / 694; object-fit: cover; background: var(--surface); }
+    /* ── Sections ──────────────────────── */
+    section { padding: clamp(72px, 10vw, 160px) var(--pad) 0; }
+    .eyebrow { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); color: var(--muted); }
 
-    /* sections */
-    section { padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
-    .label { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--text); }
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
+    .statement { margin: 0; font-weight: 700; font-size: clamp(32px, 4.6vw, 76px); line-height: .98; letter-spacing: -0.04em; }
+    .statement .soft { color: var(--muted); }
+    .bio p { margin: 0 0 16px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(48px, 6vw, 88px); }
+    .stat { border-top: 1px solid var(--ink); padding-top: 14px; }
+    .stat b { display: block; font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.045em; }
+    .stat span { display: block; margin-top: 10px; color: var(--muted); }
 
-    /* about */
-    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
-    .statement { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.035em; }
-    .statement em { font-style: normal; color: var(--green); }
-    .bio p { margin: 0 0 16px; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: var(--muted); }
-    .bio p strong { color: var(--text); font-weight: 500; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); margin-top: 28px; }
-    .stat { padding: 18px 12px 0 0; }
-    .stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.04em; line-height: 1; }
-    .stat span { display: block; margin-top: 8px; color: var(--muted); }
+    /* Work */
+    .work-list { display: grid; gap: clamp(56px, 7vw, 112px); }
+    .row { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: start; }
+    .row .meta { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 10px; }
+    .row .num { color: var(--muted); }
+    .row h3 { margin: 0; font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.03em; }
+    .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; text-transform: uppercase; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .media { position: relative; overflow: hidden; background: #d9d5cd; border-radius: 4px; }
+    .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .v9 { aspect-ratio: 9 / 16; }
+    .v16 { aspect-ratio: 16 / 9; }
+    .snd { position: absolute; right: 12px; bottom: 12px; padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(17,17,17,.7); color: #fff; font: inherit; font-size: 12px; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+    .snd:hover { background: rgba(17,17,17,.95); }
+    .snd:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .cap b { color: var(--ink); font-weight: 400; }
 
-    /* work */
-    .work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .work-head .label { margin: 0; }
-    .work-head p { margin: 0; color: var(--muted); }
-    .short { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .short .intro-txt { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-start; padding-right: 8%; }
-    .short .intro-txt h3 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.03em; line-height: 1.1; }
-    .short .intro-txt p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px; }
-    .long { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .long .card:first-child { grid-column: 1 / -1; }
-
-    .card { margin: 0; }
-    .media { position: relative; overflow: hidden; background: var(--surface); }
-    .media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
-    .card:hover .media video { transform: scale(1.025); }
-    .v9 .media { aspect-ratio: 9 / 16; }
-    .v16 .media { aspect-ratio: 16 / 9; }
-    .tag { position: absolute; left: 12px; top: 12px; padding: 5px 8px; background: rgba(20,20,20,0.75); color: var(--text); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 11px; }
-    .snd { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border: none; border-radius: 50%; background: rgba(20,20,20,0.7); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s; }
-    .snd:hover { background: rgba(20,20,20,0.95); }
-    .snd:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-    .snd .on { display: none; }
-    .snd.is-on .on { display: block; }
-    .snd.is-on .off { display: none; }
-    .card figcaption { padding: 14px 0 0; }
-    .card .t { font-size: 15px; margin: 0 0 4px; }
-    .card .m { color: var(--muted); margin: 0; }
-
-    /* contact */
-    .contact { padding-bottom: clamp(56px, 8vw, 120px); }
-    .contact-big { display: block; margin: 0 0 28px; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 9vw, 150px); line-height: 0.88; letter-spacing: -0.045em; text-decoration: none; }
-    .contact-big span { color: var(--green); }
-    .contact-big:hover span { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
-    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid var(--border); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
-    .btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .btn.primary { background: var(--green); color: #141414; border-color: var(--green); }
-    .btn.primary:hover { background: var(--text); border-color: var(--text); }
-    footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px var(--pad); border-top: 1px solid var(--border); color: var(--subtle); }
+    /* Contact */
+    .contact { padding-bottom: clamp(48px, 6vw, 88px); }
+    .big-mail { display: block; font-weight: 700; font-size: clamp(44px, 10vw, 180px); line-height: .88; letter-spacing: -0.05em; text-decoration: none; }
+    .big-mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vw, 48px); }
+    .btn { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; transition: background .2s, color .2s; }
+    .btn:hover, .btn.dark { background: var(--ink); color: var(--paper); }
+    .btn.dark:hover { background: transparent; color: var(--ink); }
+    footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px var(--pad); border-top: 1px solid var(--line); color: var(--muted); }
     footer a { text-decoration: none; }
-    footer a:hover { color: var(--text); }
+    footer a:hover { color: var(--ink); }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
 
     @media (max-width: 860px) {
-      .about { grid-template-columns: 1fr; }
-      .short { grid-template-columns: 1fr 1fr; }
-      .short .intro-txt { grid-column: 1 / -1; padding: 0 0 12px; }
-      .long { grid-template-columns: 1fr; }
-      .bar-links a:not(.cta) { display: none; }
-      .bar-links a.cta { color: var(--green); }
+      .about-grid, .row { grid-template-columns: 1fr; }
+      .row .meta { position: static; }
+      .hero-copy { flex-direction: column; align-items: flex-start; }
+      .hero-side { align-items: flex-start; text-align: left; }
+      .nav-links a:not(.cta) { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stats .stat:last-child { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .name .ch, .name .pix { animation: none; transform: none; }
+      html { scroll-behavior: auto; }
+      .hero-h .ln span, .hero-side { animation: none; transform: none; opacity: 1; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .live { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <header class="bar">
-    <a class="bar-logo" href="../" aria-label="Noah De Guzman home"><img src="../images/logo-light.svg" alt="noah" /></a>
-    <nav class="bar-links mono">
-      <a href="#about">About</a>
+  <header class="nav" id="nav">
+    <a class="nav-name" href="#top">Noah De Guzman</a>
+    <nav class="nav-links small" aria-label="Sections">
       <a href="#work">Work</a>
-      <a class="cta" href="#contact">Work with me</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Contact</a>
     </nav>
   </header>
 
-  <div class="hero">
-    <div class="hero-meta mono">
-      <span><i class="live"></i>Available for brand work</span>
-      <span>UGC creator &amp; videographer // Vancouver, BC</span>
-    </div>
-    <h1 class="name" aria-label="Noah De Guzman">
-      <span class="line l1-full fit" data-text="Noah De Guzman" aria-hidden="true"></span>
-      <span class="line l2 fit" data-text="Noah" aria-hidden="true"></span>
-      <span class="line l2 fit" data-text="De Guzman" data-pix aria-hidden="true"></span>
-    </h1>
-  </div>
-
-  <video class="reel" src="../images/portfolio-reel.mp4?v=2" autoplay muted loop playsinline preload="auto" aria-label="Noah De Guzman video reel"></video>
-
-  <section id="about">
-    <div class="label mono"><i class="sq"></i>About</div>
-    <div class="about">
-      <p class="statement reveal">Cinematic, story-first video that feels <em>native to the feed</em>, and still looks like a film.</p>
-      <div class="bio reveal">
-        <!-- EDIT YOUR BIO HERE -->
-        <p>Hey, I'm <strong>Noah</strong>, a creator and videographer based in Vancouver, BC. I shoot and edit everything myself, from travel films across Europe to day-in-the-life content for brands like <strong>Life at SAP</strong>.</p>
-        <p>I'm also a user experience (UX) designer by trade, so I think about every video like a product: a hook that lands in the first second, pacing that keeps people watching, and a clear reason to care.</p>
-        <div class="stats">
-          <div class="stat"><b>220K+</b><span class="mono">Total views</span></div>
-          <div class="stat"><b>159K</b><span class="mono">Top video</span></div>
-          <div class="stat"><b>@lifeatsap</b><span class="mono">Featured</span></div>
+  <main id="top">
+    <section class="hero" aria-label="Intro" style="padding:0">
+      <video id="hero-video" src="../images/ugc/hero.mp4" poster="../images/ugc/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Montage of Noah's everyday life: climbing, volleyball, pickleball and a barbershop visit"></video>
+      <div class="hero-copy">
+        <h1 class="hero-h"><span class="ln"><span>Everyday life,</span></span><span class="ln"><span>made cinematic.</span></span></h1>
+        <div class="hero-side small">
+          <p>UGC creator &amp; videographer<br>Vancouver, BC</p>
+          <button type="button" class="pill" id="hero-sound" aria-pressed="false">Sound on</button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="work">
-    <div class="work-head">
-      <div class="label mono"><i class="sq"></i>Short-form [9:16]</div>
-      <p class="mono">Reels // TikTok // Shorts</p>
-    </div>
-    <div class="short">
-      <div class="intro-txt reveal">
-        <h3>Vertical content built to stop the scroll.</h3>
-        <p>Talking-head, storytelling and brand-featured pieces shot and edited for Instagram, TikTok and YouTube Shorts.</p>
+    <section id="about">
+      <div class="eyebrow small"><span>About</span><span>01</span></div>
+      <div class="about-grid">
+        <p class="statement reveal">I film real moments the way they feel, <span class="soft">so your brand lands like something people actually want to watch.</span></p>
+        <div class="bio reveal">
+          <!-- EDIT YOUR BIO HERE -->
+          <p>Hey, I'm Noah, a creator and videographer based in Vancouver, BC. I shoot and edit everything myself, from climbing sessions and pickleball nights to travel films across Europe and day-in-the-life content for brands like Life at SAP.</p>
+          <p>I'm also a user experience (UX) designer by trade, so I think about every video like a product: a hook that lands in the first second, pacing that keeps people watching, and a clear reason to care.</p>
+        </div>
       </div>
-      <figure class="card v9 reveal">
-        <div class="media">
-          <video data-src="../images/film/lifeatsap.mp4" poster="../images/film/lifeatsap.webp" muted loop playsinline preload="none" aria-label="You're Not Behind, You're Exactly Where You Need to Be"></video>
-          <span class="tag mono">Brand feature</span>
-          <button type="button" class="snd" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-        </div>
-        <figcaption><p class="t">You're Not Behind, You're Exactly Where You Need to Be</p><p class="m mono">// Featured on @lifeatsap · 13K views</p></figcaption>
-      </figure>
-      <figure class="card v9 reveal">
-        <div class="media">
-          <video data-src="../images/film/intro.mp4" poster="../images/film/intro.webp" muted loop playsinline preload="none" aria-label="Introducing Me and Navigating Uncertainty"></video>
-          <span class="tag mono">Talking head</span>
-          <button type="button" class="snd" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-        </div>
-        <figcaption><p class="t">Introducing Me and Navigating Uncertainty</p><p class="m mono">// Instagram · 4K views</p></figcaption>
-      </figure>
-    </div>
+      <div class="stats">
+        <div class="stat reveal"><b>220K+</b><span class="small">Total views</span></div>
+        <div class="stat reveal"><b>159K</b><span class="small">Top video</span></div>
+        <div class="stat reveal"><b>Life at SAP</b><span class="small">Featured creator</span></div>
+      </div>
+    </section>
 
-    <div class="work-head" style="margin-top: clamp(48px, 6vw, 88px);">
-      <div class="label mono"><i class="sq"></i>Long-form [16:9]</div>
-      <p class="mono">YouTube // Brand films</p>
-    </div>
-    <div class="long">
-      <figure class="card v16 reveal">
-        <div class="media">
-          <video data-src="../images/film/minecraft-alps.mp4" poster="../images/film/minecraft-alps.webp" muted loop playsinline preload="none" aria-label="Minecraft IRL: Swiss Alps"></video>
-          <span class="tag mono">159K views</span>
-          <button type="button" class="snd" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-        </div>
-        <figcaption><p class="t">Minecraft IRL: Swiss Alps</p><p class="m mono">// Game UI experimentation · 159K views</p></figcaption>
-      </figure>
-      <figure class="card v16 reveal">
-        <div class="media">
-          <video data-src="../images/film/day-in-the-life-sap.mp4" poster="../images/film/day-in-the-life-sap.webp" muted loop playsinline preload="none" aria-label="Day in the Life at SAP"></video>
-          <span class="tag mono">Day in the life</span>
-          <button type="button" class="snd" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-        </div>
-        <figcaption><p class="t">Day in the Life at SAP</p><p class="m mono">// UX intern edition · 49K views</p></figcaption>
-      </figure>
-      <figure class="card v16 reveal">
-        <div class="media">
-          <video data-src="../images/film/amsterdam.mp4" poster="../images/film/amsterdam.webp" muted loop playsinline preload="none" aria-label="Spending 48 Hours in Amsterdam"></video>
-          <span class="tag mono">Travel</span>
-          <button type="button" class="snd" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
-        </div>
-        <figcaption><p class="t">Spending 48 Hours in Amsterdam</p><p class="m mono">// Contiki European Discovery · 2K views</p></figcaption>
-      </figure>
-    </div>
-  </section>
+    <section id="work">
+      <div class="eyebrow small"><span>Selected work</span><span>02</span></div>
+      <div class="work-list">
 
-  <section id="contact" class="contact">
-    <div class="label mono"><i class="sq"></i>Work with me</div>
-    <a class="contact-big" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">Let's make<br>something<span>.</span></a>
-    <div class="contact-row mono">
-      <a class="btn primary" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">noahdeguzman21@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/noah-de-guzman/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="../">UX portfolio ↗</a>
-    </div>
-  </section>
+        <article class="row reveal">
+          <div class="meta">
+            <span class="num small">01 / Short-form</span>
+            <h3>Vertical stories built to stop the scroll</h3>
+            <p class="desc">Talking-head and brand-featured pieces, shot and edited for Instagram, TikTok and YouTube Shorts.</p>
+            <div class="tags"><span>Reels</span><span>TikTok</span><span>Shorts</span></div>
+          </div>
+          <div class="pair">
+            <figure style="margin:0">
+              <div class="media v9">
+                <video data-src="../images/film/lifeatsap.mp4" poster="../images/film/lifeatsap.webp" muted loop playsinline preload="none" aria-label="You're Not Behind, You're Exactly Where You Need to Be"></video>
+                <button type="button" class="snd" aria-pressed="false">Sound</button>
+              </div>
+              <figcaption class="cap"><b>You're Not Behind, You're Exactly Where You Need to Be</b><span>13K</span></figcaption>
+            </figure>
+            <figure style="margin:0">
+              <div class="media v9">
+                <video data-src="../images/film/intro.mp4" poster="../images/film/intro.webp" muted loop playsinline preload="none" aria-label="Introducing Me and Navigating Uncertainty"></video>
+                <button type="button" class="snd" aria-pressed="false">Sound</button>
+              </div>
+              <figcaption class="cap"><b>Introducing Me and Navigating Uncertainty</b><span>4K</span></figcaption>
+            </figure>
+          </div>
+        </article>
 
-  <footer class="mono">
+        <article class="row reveal">
+          <div class="meta">
+            <span class="num small">02 / Long-form</span>
+            <h3>Minecraft IRL: Swiss Alps</h3>
+            <p class="desc">A travel film styled with game UI, my most-watched video to date.</p>
+            <div class="tags"><span>YouTube</span><span>Travel</span><span>159K views</span></div>
+          </div>
+          <figure style="margin:0">
+            <div class="media v16">
+              <video data-src="../images/film/minecraft-alps.mp4" poster="../images/film/minecraft-alps.webp" muted loop playsinline preload="none" aria-label="Minecraft IRL: Swiss Alps"></video>
+              <button type="button" class="snd" aria-pressed="false">Sound</button>
+            </div>
+          </figure>
+        </article>
+
+        <article class="row reveal">
+          <div class="meta">
+            <span class="num small">03 / Brand</span>
+            <h3>Day in the Life at SAP</h3>
+            <p class="desc">A day-in-the-life film from my UX internship, made for SAP's social channels.</p>
+            <div class="tags"><span>Brand film</span><span>Day in the life</span><span>49K views</span></div>
+          </div>
+          <figure style="margin:0">
+            <div class="media v16">
+              <video data-src="../images/film/day-in-the-life-sap.mp4" poster="../images/film/day-in-the-life-sap.webp" muted loop playsinline preload="none" aria-label="Day in the Life at SAP"></video>
+              <button type="button" class="snd" aria-pressed="false">Sound</button>
+            </div>
+          </figure>
+        </article>
+
+        <article class="row reveal">
+          <div class="meta">
+            <span class="num small">04 / Travel</span>
+            <h3>Spending 48 Hours in Amsterdam</h3>
+            <p class="desc">A cinematic vlog from my Contiki European Discovery trip.</p>
+            <div class="tags"><span>Vlog</span><span>Travel</span><span>2K views</span></div>
+          </div>
+          <figure style="margin:0">
+            <div class="media v16">
+              <video data-src="../images/film/amsterdam.mp4" poster="../images/film/amsterdam.webp" muted loop playsinline preload="none" aria-label="Spending 48 Hours in Amsterdam"></video>
+              <button type="button" class="snd" aria-pressed="false">Sound</button>
+            </div>
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="eyebrow small"><span>Let's work together</span><span>03</span></div>
+      <a class="big-mail" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">Say hello →</a>
+      <div class="contact-row small">
+        <a class="btn dark" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">noahdeguzman21@gmail.com</a>
+        <a class="btn" href="https://www.instagram.com/noah.dgz/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/noah-de-guzman/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="../">UX portfolio ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="small">
     <span>© 2026 Noah De Guzman</span>
-    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
   <script>
   (function () {
-    // Build animated name letters
-    document.querySelectorAll('.name .fit').forEach(function (line, li) {
-      var text = line.getAttribute('data-text'), i = 0, html = '';
-      for (var c of text) {
-        html += c === ' ' ? '<span class="gap"></span>'
-          : '<span class="ch" style="animation-delay:' + (0.05 + (i++) * 0.045) + 's">' + c + '</span>';
-      }
-      line.innerHTML = html;
-    });
+    var nav = document.getElementById('nav');
+    var hero = document.querySelector('.hero');
 
-    // Fit each name line to the full width
-    function fit() {
-      var w = document.querySelector('.hero').clientWidth - 2 * parseFloat(getComputedStyle(document.querySelector('.hero')).paddingLeft);
-      document.querySelectorAll('.name .fit').forEach(function (line) {
-        if (getComputedStyle(line).display === 'none') return;
-        line.style.fontSize = '100px';
-        line.style.display = 'inline-block';
-        var lw = line.scrollWidth;
-        line.style.display = '';
-        line.style.fontSize = (100 * w / lw) + 'px';
-      });
+    // Nav turns solid once you scroll past the video
+    function onScroll() {
+      nav.classList.toggle('solid', hero.getBoundingClientRect().bottom <= nav.offsetHeight + 1);
+      var links = nav.querySelectorAll('.nav-links a'), cur = null, line = innerHeight * 0.4;
+      var best = -Infinity; links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (!s) return; var t = s.getBoundingClientRect().top; if (t <= line && t > best) { best = t; cur = a; } });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = links[links.length - 1];
+      links.forEach(function (a) { a.classList.toggle('active', a === cur); });
     }
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    window.addEventListener('resize', fit);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
 
-
-    // Highlight the nav link for the section in view
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.bar-links a'));
-    var secs = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    function setActive() {
-      var line = window.innerHeight * 0.4, cur = -1;
-      secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) cur = i; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
-      navLinks.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
-    }
-    setActive();
-    window.addEventListener('scroll', setActive, { passive: true });
-    window.addEventListener('resize', setActive);
-
-    // Scroll reveal
+    // Reveal on scroll
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(function (el) { ro.observe(el); });
 
-    // Lazy-load and play videos only while on screen
-    var vids = Array.prototype.slice.call(document.querySelectorAll('.card video'));
-    var vo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) {
-          if (!v.src) v.src = v.getAttribute('data-src');
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (!v.paused) v.pause();
-      });
-    }, { rootMargin: '200px 0px' });
-    vids.forEach(function (v) { vo.observe(v); });
-
-    // Sound toggle, one video at a time
-    document.querySelectorAll('.card .snd').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var v = btn.parentNode.querySelector('video'), turnOn = v.muted;
-        document.querySelectorAll('.card .snd').forEach(function (b) {
-          var ov = b.parentNode.querySelector('video');
-          if (ov !== v) { ov.muted = true; b.classList.remove('is-on'); b.setAttribute('aria-label', 'Turn sound on'); }
-        });
-        if (!v.src) v.src = v.getAttribute('data-src');
-        v.muted = !turnOn;
-        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        btn.classList.toggle('is-on', turnOn);
-        btn.setAttribute('aria-label', turnOn ? 'Turn sound off' : 'Turn sound on');
+    // All videos with sound toggles; only one plays sound at a time
+    var heroVid = document.getElementById('hero-video');
+    var heroBtn = document.getElementById('hero-sound');
+    var pairs = [{ v: heroVid, b: heroBtn, on: 'Sound off', off: 'Sound on' }];
+    document.querySelectorAll('.media').forEach(function (m) {
+      pairs.push({ v: m.querySelector('video'), b: m.querySelector('.snd'), on: 'Mute', off: 'Sound' });
+    });
+    function play(v) { if (!v.src && v.dataset.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    pairs.forEach(function (p) {
+      p.b.addEventListener('click', function () {
+        var turnOn = p.v.muted;
+        pairs.forEach(function (o) { o.v.muted = true; o.b.textContent = o.off; o.b.setAttribute('aria-pressed', 'false'); });
+        if (turnOn) { p.v.muted = false; p.b.textContent = p.on; p.b.setAttribute('aria-pressed', 'true'); play(p.v); }
       });
     });
+
+    // Lazy-load and only play videos while on screen
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) play(e.target); else if (!e.target.paused) e.target.pause(); });
+    }, { rootMargin: '200px 0px' });
+    pairs.forEach(function (p) { vo.observe(p.v); });
   })();
   </script>
 </body>
