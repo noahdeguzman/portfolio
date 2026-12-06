@@ -70,7 +70,11 @@
     .nav-smile { display: inline-block; margin-left: .45em; }
     .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
     .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
-    .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 9px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+    .nav-links { align-items: center; }
+    .nav-links a.cta { opacity: 1; padding: 9px 18px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+    .nav.solid .nav-links a.cta { background: var(--ink); color: #fff; }
+    .nav-links a.cta:hover, .nav-links a.cta.active { text-decoration: none; background: var(--red); color: #fff; }
+    .nav-links a:not(.cta):hover, .nav-links a:not(.cta).active { opacity: 1; text-decoration: underline; text-underline-offset: 9px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 
     /* ── Hero ──────────────────────────── */
     .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #000; color: #fff; }
@@ -179,7 +183,7 @@
     .big-mail { display: block; font-family: var(--font); font-weight: 700; font-size: clamp(44px, 10vw, 180px); line-height: .88; letter-spacing: -0.07em; text-decoration: none; }
     .big-mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .08em; }
     .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vw, 48px); }
-    .btn { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 6px; text-decoration: none; transition: background .2s, color .2s; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; transition: background .2s, color .2s; }
     .btn:hover, .btn.dark { background: var(--ink); color: var(--paper); }
     .btn.dark:hover { background: transparent; color: var(--ink); }
     /* Dark contact + footer */
@@ -224,7 +228,7 @@
     <nav class="nav-links small" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#about">About</a>
-      <a class="cta" href="#contact">Contact</a>
+      <a class="cta" href="#contact">Let's chat</a>
     </nav>
   </header>
 
