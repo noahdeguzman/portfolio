@@ -148,7 +148,6 @@
         <h1 class="hero-h"><span class="ln"><span>Everyday life,</span></span><span class="ln"><span>made cinematic.</span></span></h1>
         <div class="hero-side small">
           <p>UGC creator &amp; videographer<br>Vancouver, BC</p>
-          <button type="button" class="pill" id="hero-sound" aria-pressed="false">Sound on</button>
         </div>
       </div>
     </section>
@@ -289,8 +288,7 @@
 
     // All videos with sound toggles; only one plays sound at a time
     var heroVid = document.getElementById('hero-video');
-    var heroBtn = document.getElementById('hero-sound');
-    var pairs = [{ v: heroVid, b: heroBtn, on: 'Sound off', off: 'Sound on' }];
+    var pairs = [];
     document.querySelectorAll('.media').forEach(function (m) {
       pairs.push({ v: m.querySelector('video'), b: m.querySelector('.snd'), on: 'Mute', off: 'Sound' });
     });
@@ -307,6 +305,7 @@
     var vo = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) play(e.target); else if (!e.target.paused) e.target.pause(); });
     }, { rootMargin: '200px 0px' });
+    vo.observe(heroVid);
     pairs.forEach(function (p) { vo.observe(p.v); });
   })();
   </script>
