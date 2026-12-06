@@ -93,11 +93,17 @@
     /* ── Sections ──────────────────────── */
     section { padding: clamp(72px, 10vw, 160px) var(--pad) 0; }
     .hand { font-family: var(--hand); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; }
-    .hero-hi { display: block; margin-bottom: 14px; font-size: clamp(20px, 1.9vw, 28px); transform: rotate(-2deg); transform-origin: left; opacity: 0; animation: fade .8s .3s var(--ease) forwards; }
+    .hero-hi { display: inline-block; margin-bottom: 14px; font-size: clamp(20px, 1.9vw, 28px); transform: rotate(-2deg); transform-origin: left; opacity: 0; animation: fade .8s .3s var(--ease) forwards; }
     .note { display: inline-block; font-size: clamp(17px, 1.4vw, 21px); transform: rotate(-2deg); color: var(--muted); }
     .eyebrow .hand, .row .num { font-size: 18px; color: var(--muted); }
     .contact .note { color: #fff; margin-top: 18px; }
     .contact .eyebrow .hand { color: #fff; }
+    /* Hand-drawn underline for script labels */
+    .scribble { position: relative; display: inline-block; padding-bottom: 8px; }
+    .scribble::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: 0; height: 8px; background: var(--u, currentColor);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C30 3.5 62 4 96 5.2s70 1.8 102-1.9' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C30 3.5 62 4 96 5.2s70 1.8 102-1.9' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
+    .hero-hi.scribble { display: inline-block; --u: var(--blue); }
     .eyebrow { display: flex; gap: 16px; margin-bottom: clamp(20px, 3vw, 40px); color: var(--muted); }
 
     .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
@@ -189,7 +195,7 @@
       <video id="hero-video" src="../images/ugc/hero.mp4" poster="../images/ugc/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Montage of Noah's everyday life: climbing, volleyball, pickleball and a barbershop visit"></video>
       <div class="hero-copy">
         <div>
-        <span class="hand hero-hi" aria-hidden="true">hey, I'm Noah</span>
+        <span class="hand hero-hi scribble" aria-hidden="true">hey, I'm Noah</span><br>
         <h1 class="hero-h"><span class="ln"><span>Real content,</span></span><span class="ln"><span>built for brands.</span></span></h1>
         </div>
         <div class="hero-side small">
@@ -204,7 +210,7 @@
     </section>
 
     <section id="about">
-      <div class="eyebrow small"><span class="hand">About</span></div>
+      <div class="eyebrow small"><span class="hand scribble">About</span></div>
       <div class="about-grid">
         <p class="statement reveal">I film real moments the way they feel, <span class="soft">so your brand lands like something people actually want to watch.</span></p>
         <div class="bio reveal">
@@ -293,7 +299,7 @@
     </section>
 
     <section id="contact" class="contact">
-      <div class="eyebrow small"><span class="hand">Let's work together</span></div>
+      <div class="eyebrow small"><span class="hand scribble">Let's work together</span></div>
       <a class="big-mail" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">Say hello →</a>
       <div class="contact-row small">
         <a class="btn dark" href="mailto:noahdeguzman21@gmail.com?subject=UGC%20collab">noahdeguzman21@gmail.com</a>
