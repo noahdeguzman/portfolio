@@ -79,6 +79,8 @@
     .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; opacity: 0; animation: fade .8s .5s var(--ease) forwards; }
     @keyframes fade { to { opacity: 1; } }
     .more { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 24px; position: absolute; left: 50%; bottom: clamp(20px, 3.5vw, 40px); z-index: 2; transform: translateX(-50%); text-decoration: none; opacity: 0; animation: fade .8s .8s var(--ease) forwards; }
+    .pill.more { font-weight: 700; background: #fff; color: var(--red); border-color: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .pill.more:hover { background: var(--red); color: #fff; border-color: var(--red); }
     .more .arr { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
     .hero-side p { margin: 0; line-height: 1.15; font-family: var(--font); font-weight: 700; font-size: clamp(20px, 1.9vw, 30px); letter-spacing: -0.03em; }
@@ -99,7 +101,7 @@
     .contact .note { color: #fff; margin-top: 18px; }
     .contact .eyebrow .hand { color: #fff; }
     /* Straight underline for script labels */
-    .scribble { position: relative; display: inline-block; padding-bottom: 6px; }
+    .scribble { position: relative; display: inline-block; padding-bottom: 2px; }
     .scribble::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--u, currentColor); }
     .hero-hi.scribble { display: inline-block; --u: var(--blue); }
     .eyebrow { display: flex; gap: 16px; margin-bottom: clamp(20px, 3vw, 40px); color: var(--muted); }
