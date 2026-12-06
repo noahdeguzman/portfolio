@@ -66,9 +66,8 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .52 0 0 0 0 .56 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
     .nav.solid::before { opacity: .22; }
     .nav > * { position: relative; z-index: 1; }
-    .nav > .nav-smile { position: absolute; }
     .nav-name { font-family: var(--hand); font-weight: 400; text-transform: uppercase; font-size: clamp(17px, 1.4vw, 21px); letter-spacing: 0.01em; text-decoration: none; line-height: 1; }
-    .nav-smile { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(22px, 1.8vw, 28px); line-height: 1; pointer-events: none; }
+    .nav-smile { display: inline-block; margin-left: .45em; }
     .nav-links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
     .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
     .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; text-underline-offset: 9px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
@@ -219,8 +218,7 @@
 <body>
 
   <header class="nav" id="nav">
-    <a class="nav-name" href="#top">Noah De Guzman</a>
-    <span class="hand nav-smile" aria-hidden="true">:)</span>
+    <a class="nav-name" href="#top">Noah De Guzman<span class="nav-smile" aria-hidden="true">:)</span></a>
     <nav class="nav-links small" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#about">About</a>
