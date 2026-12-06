@@ -111,6 +111,14 @@
     .btn { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; transition: background .2s, color .2s; }
     .btn:hover, .btn.dark { background: var(--ink); color: var(--paper); }
     .btn.dark:hover { background: transparent; color: var(--ink); }
+    /* Dark contact + footer */
+    .contact { margin-top: clamp(72px, 10vw, 160px); padding-top: clamp(56px, 7vw, 112px); background: var(--ink); color: var(--paper); --line: rgba(239,236,230,0.16); --muted: #A39F97; }
+    .contact .btn { border-color: rgba(239,236,230,0.5); }
+    .contact .btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .contact .btn.dark { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .contact .btn.dark:hover { background: transparent; color: var(--paper); }
+    footer.dark { background: var(--ink); color: #A39F97; border-top-color: rgba(239,236,230,0.16); }
+    footer.dark a:hover { color: var(--paper); }
     footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px var(--pad); border-top: 1px solid var(--line); color: var(--muted); }
     footer a { text-decoration: none; }
     footer a:hover { color: var(--ink); }
@@ -262,7 +270,7 @@
     </section>
   </main>
 
-  <footer class="small">
+  <footer class="small dark">
     <span>© 2026 Noah De Guzman</span>
     <a href="#top">Back to top ↑</a>
   </footer>
