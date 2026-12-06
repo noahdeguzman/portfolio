@@ -78,6 +78,10 @@
     .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent); pointer-events: none; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(0,0,0,.18), rgba(0,0,0,.38)); pointer-events: none; }
+    /* Film grain over the hero video */
+    .hero-grain { position: absolute; inset: -60px; z-index: 1; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); animation: grain .9s steps(6) infinite; }
+    @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-18px,12px); } 40% { transform: translate(14px,-20px); } 60% { transform: translate(-10px,-8px); } 80% { transform: translate(20px,16px); } 100% { transform: translate(0,0); } }
     .hero-copy { position: absolute; left: clamp(28px, 6vw, 112px); right: clamp(28px, 6vw, 112px); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .hero-h { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(36px, 5vw, 88px); line-height: .92; letter-spacing: -0.065em; }
     .hero-h .ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; white-space: nowrap; }
@@ -206,6 +210,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-h .ln span, .hero-side, .more, .more .arr, .hero-hi { animation: none; opacity: 1; }
+      .hero-grain { animation: none; }
       .hero-h .ln span { transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
@@ -226,6 +231,7 @@
   <main id="top">
     <section class="hero" aria-label="Intro" style="padding:0">
       <video id="hero-video" src="../images/ugc/hero.mp4" poster="../images/ugc/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Montage of Noah's everyday life: climbing, volleyball, pickleball and a barbershop visit"></video>
+      <div class="hero-grain" aria-hidden="true"></div>
       <div class="hero-copy">
         <div>
         <span class="hand hero-hi scribble" aria-hidden="true">hey, I'm Noah</span><br>
