@@ -91,7 +91,7 @@
     .bio p { margin: 0 0 16px; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(48px, 6vw, 88px); }
     .stat { border-top: 1px solid var(--ink); padding-top: 14px; }
-    .stat b { display: block; font-family: var(--font); font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.065em; }
+    .stat b { display: block; font-family: var(--font); font-variant-numeric: tabular-nums; font-size: clamp(36px, 5vw, 84px); line-height: 1; letter-spacing: -0.065em; }
     .stat span { display: block; margin-top: 10px; color: var(--muted); }
     .stat .stat-l { font-size: 18px; color: var(--muted); }
 
@@ -194,8 +194,8 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat reveal"><b>220K+</b><span class="hand stat-l">Total views</span></div>
-        <div class="stat reveal"><b>159K</b><span class="hand stat-l">Top video</span></div>
+        <div class="stat reveal"><b data-count="220" data-suffix="K+">220K+</b><span class="hand stat-l">Total views</span></div>
+        <div class="stat reveal"><b data-count="159" data-suffix="K">159K</b><span class="hand stat-l">Top video</span></div>
         <div class="stat reveal"><b>Life at SAP</b><span class="hand stat-l">Featured creator</span></div>
       </div>
     </section>
@@ -307,6 +307,27 @@
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
+
+    // Count-up numbers when the stats come into view
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        var el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+        if (reduce) { el.textContent = end + suf; return; }
+        var dur = 1600, t0 = null;
+        function step(t) {
+          if (!t0) t0 = t;
+          var k = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * eased) + suf;
+          if (k < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0' + suf;
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
 
     // Reveal on scroll
     var ro = new IntersectionObserver(function (es) {
