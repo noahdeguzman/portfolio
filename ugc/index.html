@@ -88,14 +88,18 @@
 
     /* Work */
     .work-list { display: grid; gap: clamp(56px, 7vw, 112px); }
-    .row { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: start; }
-    .row .meta { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
+    .row .meta { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 4vw, 64px); row-gap: 10px; align-items: end; }
+    .row .meta .num, .row .meta h3 { grid-column: 1; }
+    .row .meta .desc, .row .meta .tags { grid-column: 2; }
+    .row .meta .desc { grid-row: 1 / span 2; align-self: end; }
+    .row .meta .tags { grid-row: 3; }
     .row .num { color: var(--muted); }
     .row h3 { margin: 0; font-family: var(--font); font-weight: 700; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.02; letter-spacing: -0.05em; }
     .row .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 34ch; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; text-transform: uppercase; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pair { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .media { position: relative; overflow: hidden; background: #d9d5cd; border-radius: 4px; }
     .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
     .v9 { aspect-ratio: 9 / 16; }
@@ -130,8 +134,10 @@
     .reveal.in { opacity: 1; transform: none; }
 
     @media (max-width: 860px) {
-      .about-grid, .row { grid-template-columns: 1fr; }
-      .row .meta { position: static; }
+      .about-grid { grid-template-columns: 1fr; }
+      .row .meta { grid-template-columns: 1fr; }
+      .row .meta .num, .row .meta h3, .row .meta .desc, .row .meta .tags { grid-column: 1; grid-row: auto; }
+      .pair { grid-template-columns: 1fr 1fr; }
       .hero-copy { flex-direction: column; align-items: flex-start; }
       .hero-side { align-items: flex-start; text-align: left; }
       .nav-links a:not(.cta) { display: none; }
