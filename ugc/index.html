@@ -141,6 +141,13 @@
     .slide.s9 { width: clamp(170px, 17vw, 270px); }
     .slide.s16 { width: clamp(300px, 38vw, 620px); }
     .media { position: relative; overflow: hidden; background: #E3EAF1; border-radius: 4px; }
+    .yt-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+    .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+    .yt-play:hover img { transform: scale(1.025); }
+    .yt-icon { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .cap-note a { color: inherit; }
+    .cap-note a:hover { color: var(--ink); }
     .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
     .v9 { aspect-ratio: 9 / 16; }
     .v16 { aspect-ratio: 16 / 9; }
@@ -297,6 +304,16 @@
               </div>
               <figcaption class="cap"><b>Minecraft IRL: Swiss Alps</b><span>159K</span></figcaption>
             </figure>
+            <figure class="slide s16">
+              <div class="media v16 yt" data-yt="SWKUf8l2NLQ">
+                <button type="button" class="yt-play" aria-label="Play YouTube film">
+                  <img src="https://i.ytimg.com/vi/SWKUf8l2NLQ/hqdefault.jpg" alt="" loading="lazy">
+                  <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                </button>
+              </div>
+              <figcaption class="cap"><b>YouTube film</b></figcaption>
+              <p class="cap-note"><a href="https://www.youtube.com/watch?v=SWKUf8l2NLQ" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+            </figure>
           </div>
         </article>
 
@@ -305,7 +322,7 @@
             <div class="meta">
               <span class="num hand">03 / Brand</span>
               <h3>Brand content</h3>
-              <p class="desc">Content made for brands' own social channels.</p>
+              <p class="desc">Day-in-the-life films made for companies I've worked with, like SAP and Nokia.</p>
             </div>
             <div class="car-nav">
               <button type="button" class="car-btn" data-dir="-1" aria-label="Previous video">←</button>
@@ -319,6 +336,16 @@
                 <button type="button" class="snd" aria-label="Turn sound on"><svg class="i-muted" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
               </div>
               <figcaption class="cap"><b>Day in the Life at SAP</b><span>49K</span></figcaption>
+            </figure>
+            <figure class="slide s16">
+              <div class="media v16 yt" data-yt="jlMYdZCQg4Y">
+                <button type="button" class="yt-play" aria-label="Play Day in the Life at Nokia">
+                  <img src="https://i.ytimg.com/vi/jlMYdZCQg4Y/hqdefault.jpg" alt="" loading="lazy">
+                  <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                </button>
+              </div>
+              <figcaption class="cap"><b>Day in the Life at Nokia</b></figcaption>
+              <p class="cap-note"><a href="https://www.youtube.com/watch?v=jlMYdZCQg4Y" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
             </figure>
           </div>
         </article>
@@ -435,6 +462,15 @@
       addEventListener('resize', update);
       update();
     });
+
+    // YouTube slides: load the player only when clicked
+    document.querySelectorAll('.yt-play').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.parentNode, id = box.dataset.yt;
+        document.querySelectorAll('.media video').forEach(function (v) { v.muted = true; });
+        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      });
+    });
     // Reveal on scroll
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
@@ -445,7 +481,8 @@
     var heroVid = document.getElementById('hero-video');
     var pairs = [];
     document.querySelectorAll('.media').forEach(function (m) {
-      pairs.push({ v: m.querySelector('video'), b: m.querySelector('.snd') });
+      var v = m.querySelector('video'), b = m.querySelector('.snd');
+      if (v && b) pairs.push({ v: v, b: b });
     });
     function play(v) { if (!v.src && v.dataset.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     pairs.forEach(function (p) {
