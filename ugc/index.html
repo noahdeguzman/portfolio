@@ -85,8 +85,8 @@
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
     .hero-side p { margin: 0; line-height: 1.15; font-family: var(--font); font-weight: 700; font-size: clamp(20px, 1.9vw, 30px); letter-spacing: -0.03em; }
     .socials { display: flex; gap: 10px; }
-    .socials a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.2); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s, transform .2s; }
-    .socials a:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
+    .socials a { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #fff; background: #fff; color: var(--red); transition: background .2s, color .2s, border-color .2s, transform .2s; }
+    .socials a:hover { background: var(--red); color: #fff; border-color: var(--red); transform: translateY(-2px); }
     .socials a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, color .2s; }
     .pill:hover { background: #fff; color: var(--ink); }
@@ -210,7 +210,7 @@
     </section>
 
     <section id="about">
-      <div class="eyebrow small"><span class="hand scribble">About</span></div>
+      <div class="eyebrow small"><span class="hand scribble" style="--u: var(--red)">About</span></div>
       <div class="about-grid">
         <p class="statement reveal">I film real moments the way they feel, <span class="soft">so your brand lands like something people actually want to watch.</span></p>
         <div class="bio reveal">
